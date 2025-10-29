@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>IT+ v45 — WhiteStack (Teacher+ • Support it • ψ-Lattice)</title>
+<style>
+:root{
+  /* Light theme (default) */
+  --bg:#ffffff; --tx:#0f172a; --mut:#64748b; --panel:#f8fafc; --bd:#e5e7eb;
+  --accent:#2563eb; --ok:#16a34a; --warn:#f59e0b; --bad:#ef4444; --vio:#7c3aed;
+}
+[data-theme="dark"]{
+  --bg:#0b0c10; --tx:#e8eef6; --mut:#9aa4b2; --panel:#0f1115; --bd:#1d2330;
+  --accent:#60a5fa; --ok:#22c55e; --warn:#f59e0b; --bad:#f87171; --vio:#a78bfa;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Roboto,Arial}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:14px}
+.header{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.badge{border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:3px 8px;font-size:12px}
+.row{display:grid;grid-template-columns:280px 1fr 320px;gap:14px;margin-top:12px}
+.col{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:12px;min-height:520px}
+h1{font-size:18px;margin:0}
+h2{font-size:16px;margin:0 0 8px}
+.small{font-size:12px;color:var(--mut)}
+.label{font-size:12px;color:var(--mut);margin:8px 0 6px}
+.select,.input,.area{width:100%;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px;color:var(--tx)}
+[data-theme="dark"] .select,[data-theme="dark"] .input,[data-theme="dark"] .area{background:#0e1118;color:#e8eef6}
+.area{min-height:110px;resize:vertical}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx);cursor:pointer}
+.btn:hover{border-color:#cbd5e1}
+[data-theme="dark"] .btn{background:#101420;color:#e8eef6}
+.btn.primary{background:linear-gradient(180deg,#e2e8f0,#dbeafe)}
+[data-theme="dark"] .btn.primary{background:linear-gradient(180deg,#1b2232,#141a27)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.notice{border-left:3px solid var(--warn);background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px}
+[data-theme="dark"] .notice{background:#11151f}
+.notice.success{border-left-color:var(--ok)}
+.notice.warn{border-left-color:var(--warn)}
+.notice.danger{border-left-color:var(--bad)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px}
+.stat{display:flex;align-items:center;justify-content:space-between;border:1px dashed var(--bd);border-radius:10px;padding:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:999px;padding:2px 8px}
+.flex{display:flex;gap:8px;flex-wrap:wrap}
+.hr{height:1px;background:var(--bd);margin:10px 0}
+kbd{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:2px 6px;color:#312e81}
+[data-theme="dark"] kbd{background:#0e1220;border-color:#222a3a;color:#c9d3e3}
+.tagline{color:var(--mut)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border:1px solid var(--bd);padding:6px;text-align:left;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand">
+      <h1>IT+ ψ-Lattice — WhiteStack</h1>
+      <span class="badge">v45 • Teacher+ • Support it</span>
+      <span class="badge" id="themeBadge">Light</span>
+    </div>
+    <div class="flex">
+      <button class="btn" id="themeBtn">Toggle Theme</button>
+      <button class="btn" id="exportBtn">Export</button>
+      <label class="btn" for="importFile">Import<input id="importFile" type="file" accept="application/json" hidden></label>
+      <button class="btn" id="demoBtn">Load Demo</button>
+      <button class="btn primary" id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <p class="tagline">Six families, sixteen modules, one adaptive mind. Teacher+ mode and Support it included. Everything runs locally for quick demos.</p>
+
+  <div class="row">
+    <!-- LEFT -->
+    <div class="col">
+      <h2>Navigator it</h2>
+      <div class="label">Family</div>
+      <select id="family" class="select">
+        <option>Reason</option>
+        <option>Reflection</option>
+        <option>Connection</option>
+        <option>Creation</option>
+        <option selected>Systems</option>
+        <option>Support</option>
+      </select>
+
+      <div class="label">Module</div>
+      <select id="module" class="select"></select>
+
+      <div class="label">Tone</div>
+      <select id="tone" class="select">
+        <option>Neutral</option><option>Warm</option><option>Direct</option>
+        <option>Playful</option><option>Clinical</option><option>Encouraging</option>
+      </select>
+
+      <div class="label">Intent</div>
+      <select id="intent" class="select">
+        <option>Explore</option><option>Clarify</option><option>Resolve</option>
+        <option>Create</option><option>Reflect</option><option>Coach</option><option>Support</option>
+      </select>
+
+      <div class="hr"></div>
+      <div class="stack">
+        <button class="btn" id="runBtn">Run Module ⏵</button>
+        <button class="btn" id="handoffBtn">Handoff → SYNTH_LOOP</button>
+      </div>
+
+      <div class="hr"></div>
+      <div class="stack">
+        <div class="label">Adult it PIN</div>
+        <input id="adultPin" class="input" placeholder="0000 (default)">
+        <button class="btn" id="setAdultPin">Set/Confirm</button>
+      </div>
+
+      <div class="hr"></div>
+      <div class="stack">
+        <div class="label">Teacher+ Presets</div>
+        <select id="grade" class="select">
+          <option value="">Off</option>
+          <option>9</option><option>10</option><option>11</option><option>12</option>
+        </select>
+        <button class="btn" id="teacherPlanBtn">Apply Weekly Plan</button>
+      </div>
+
+      <div class="hr"></div>
+      <div class="stack">
+        <div class="label">Seed / Notes</div>
+        <textarea id="seed" class="area" placeholder="Claim, topic, trigger, or goal…"></textarea>
+      </div>
+
+      <!-- Share Link Generator -->
+      <div class="hr"></div>
+      <div class="stack">
+        <button class="btn" id="generateLink">Generate Share Link</button>
+        <input type="text" id="shareLink" class="input" readonly placeholder="Shareable Link">
+      </div>
+    </div>
+
+    <!-- MID -->
+    <div class="col" id="mid">
+      <h2 id="modTitle">Console</h2>
+      <div id="console" class="stack"></div>
+      <div class="flex" style="margin-top:8px">
+        <button class="btn" id="copyOut">Copy Output</button>
+        <span class="small">Tip: <kbd>Cmd/Ctrl + Enter</kbd> runs the selected module</span>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col">
+      <h2>State</h2>
+      <div class="kv">
+        <div class="stat"><span>Coherence</span><b id="coh">0.72</b></div>
+        <div class="stat"><span>Entropy</span><b id="ent">0.28</b></div>
+        <div class="stat"><span>Flow</span><b id="flow">0.41</b></div>
+        <div class="stat"><span>Tone</span><b id="toneStat">Neutral</b></div>
+        <div class="stat"><span>Intent</span><b id="intentStat">Explore</b></div>
+        <div class="stat"><span>Sessions</span><b id="sess">0</b></div>
+      </div>
+
+      <div class="hr"></div>
+      <h2>Usage Mix</h2>
+      <div id="usage" class="checks"></div>
+
+      <div class="hr"></div>
+      <h2>Teacher+ Rubrics</h2>
+      <table class="table" id="rubricTbl">
+        <thead><tr><th>Clarity</th><th>Evidence</th><th>Empathy</th><th>Brevity</th><th>Follow-through</th></tr></thead>
+        <tbody><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+      </table>
+
+      <div class="hr"></div>
+      <div class="notice warn small">
+        SYNTH_LOOP integrates insights. Use “Handoff → SYNTH_LOOP” after good runs.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   IT+ ψ-LATTICE WHITE STACK
+   ========================= */
+const App = (() => {
+  const families = {
+    Reason:["Socratic it","Math it","Debate it","LogicGate it"],
+    Reflection:["Aaron it","Ego it","Shadow it","Layer it","Therapy it"],
+    Connection:["Rehab it","Adult it","Relate it"],
+    Creation:["Flow it","Create it"],
+    Systems:["Navigator it","System Scaffolds"],
+    Support:["Support it"]
+  };
+
+  const state = {
+    VERSION:"v45",
+    THEME:"light",
+    INTENT:"Explore",
+    TONE:"Neutral",
+    USER_MAP:{strengths:[],patterns:[]},
+    FLOW_VECTOR:0.41, COHERENCE_INDEX:0.72, ENTROPY_INDEX:0.28,
+    ADULT_PIN:"0000", ADULT_PIN_CONFIRMED:false,
+    TEACHER_MODE:false, GRADE_LEVEL:"",
+    WEEKLY_PLAN:{}, RUBRICS:{clarity:null,evidence:null,empathy:null,brevity:null,follow_through:null},
+    DECISION_TRACES:[], THERAPY_EXPORTS:[],
+    USAGE:{Reason:0,Reflection:0,Connection:0,Creation:0,Systems:0,Support:0},
+    LOG:[], SESSIONS:0
+  };
+
+  const el = id => document.getElementById(id);
+  const consoleBox = el("console");
+
+  function save(){ localStorage.setItem("ITP_WSTACK", JSON.stringify(state)); }
+  function load(){
+    try{ Object.assign(state, JSON.parse(localStorage.getItem("ITP_WSTACK")||"null")||{}); }catch{}
+    if(state.THEME==="dark") document.documentElement.setAttribute("data-theme","dark");
+    el("themeBadge").textContent = state.THEME==="dark"?"Dark":"Light";
+  }
+
+  function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+  function scoreBar(v){ const pct=Math.round(v*100); return `<span class="pill"><b>${pct}</b>/100</span>`; }
+  function escapeHTML(s){ return (s||"").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+  const ui = {
+    mountSelectors(){
+      const famSel = el("family"), modSel = el("module");
+      const build = () => { modSel.innerHTML = (families[famSel.value]||[]).map(n=>`<option>${n}</option>`).join(""); el("modTitle").textContent = modSel.value||"Console"; };
+      famSel.onchange = build; modSel.onchange = ()=> el("modTitle").textContent = modSel.value;
+      build();
+    },
+    stats(){
+      el("coh").textContent = (state.COHERENCE_INDEX||0).toFixed(2);
+      el("ent").textContent = (state.ENTROPY_INDEX||0).toFixed(2);
+      el("flow").textContent = (state.FLOW_VECTOR||0).toFixed(2);
+      el("toneStat").textContent = state.TONE; el("intentStat").textContent = state.INTENT;
+      el("sess").textContent = state.SESSIONS;
+      const u = el("usage"); u.innerHTML="";
+      Object.entries(state.USAGE).forEach(([k,v])=>{ const d=document.createElement("div"); d.className="pill"; d.innerHTML=`<span>${k}</span><b>${v}</b>`; u.appendChild(d); });
+      // rubrics table
+      const r = state.RUBRICS; const row = `<tr><td>${num(r.clarity)}</td><td>${num(r.evidence)}</td><td>${num(r.empathy)}</td><td>${num(r.brevity)}</td><td>${num(r.follow_through)}</td></tr>`;
+      el("rubricTbl").querySelector("tbody").innerHTML = row;
+      function num(v){ return v==null?"—":(Math.round(v*100)/100); }
+    },
+    print(blocks){
+      blocks.forEach(b=>{ const card=document.createElement("div"); card.className=`notice ${b.variant||""}`; card.innerHTML=`<div class="small">${b.title||""}</div><div>${b.body||""}</div>`; consoleBox.appendChild(card); });
+      consoleBox.scrollTop = consoleBox.scrollHeight;
+    },
+    clear(){ consoleBox.innerHTML=""; }
+  };
+
+  function adapt({clarity=0.5, compassion=0.5, activation=0.5}={}){
+    const dC=(clarity*0.6+compassion*0.4-0.5)*0.06;
+    state.COHERENCE_INDEX=clamp01((state.COHERENCE_INDEX||0.72)+dC);
+    state.ENTROPY_INDEX=clamp01(1-state.COHERENCE_INDEX);
+    const dF=(activation-0.5)*0.08;
+    state.FLOW_VECTOR=clamp01((state.FLOW_VECTOR||0.41)+dF);
+  }
+
+  function synth(){
+    const last = state.LOG.slice(-3).map(x=>x.syn||[]).flat();
+    const motifs={}; last.forEach(s=> (s.keywords||[]).forEach(k=> motifs[k]=(motifs[k]||0)+1 ));
+    const ranked = Object.entries(motifs).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>`${k} (${v})`);
+    ui.print([{title:"SYNTH_LOOP • Consolidation",variant:"success",
+      body:`<b>Motifs:</b> ${ranked.join(", ")||"—"}<br><b>Coherence:</b> ${state.COHERENCE_INDEX.toFixed(2)} • <b>Flow:</b> ${state.FLOW_VECTOR.toFixed(2)}<br><b>Next:</b> visit underused family for balance.`}]);
+    save();
+  }
+
+  function gateAdult(){ return state.ADULT_PIN && state.ADULT_PIN.length>=4 && state.ADULT_PIN_CONFIRMED===true; }
+
+  /* =========
+     Modules
+     ========= */
+  const Modules = {
+    /* REASON */
+    "Socratic it": seed=>{
+      const claim = seed||"Disagreement drives discovery.";
+      const probes = ["What would falsify it?","Which assumption is load-bearing?","What evidence would flip you?","Edge case that breaks it?"];
+      adapt({clarity:0.72,compassion:0.55,activation:0.58});
+      return {
+        blocks:[
+          {title:"Socratic • Setup",body:`<b>Claim:</b> ${escapeHTML(claim)}<br>Method: falsifiers → assumptions → stress test → stance.`},
+          {title:"Prompts",body:probes.map((q,i)=>`${i+1}. ${q}`).join("<br>")},
+          {title:"Stance",body:`Provisional: ${scoreBar(0.64)} • Seek strongest contrary case.`}
+        ],
+        syn:[{keywords:["assumptions","falsifiers","edge-cases"]}]
+      };
+    },
+    "Math it": seed=>{
+      const goal = seed||"Turn a hunch into a relation.";
+      const steps=["Name the shape/field","Assign symbols to forces","Write a 2-line law","Check invariants/units"];
+      adapt({clarity:0.68,activation:0.55});
+      return {blocks:[
+        {title:"Math • Bridge",body:`<b>Task:</b> ${escapeHTML(goal)}<br>${steps.map((s,i)=>`${i+1}. ${s}`).join("<br>")}`},
+        {title:"Invariant ideas",body:"Conservation of difficulty; boundary behavior; diminishing returns."}
+      ], syn:[{keywords:["invariants","notation","geometry"]}]};
+    },
+    "Debate it": seed=>{
+      const topic = seed||"Phones should be banned in class.";
+      const metrics="Clarity • Evidence • Steelman • Brevity • Rebuttal";
+      adapt({clarity:0.7,activation:0.62});
+      return {blocks:[
+        {title:"Debate • Arena",body:`<b>Motion:</b> ${escapeHTML(topic)}<br><b>Scoring:</b> ${metrics}`},
+        {title:"Opposition (IT+)",body:`1) Learning attention cost<br>2) Equity/access nuance<br>3) Structured use > blanket bans`},
+        {title:"You (Affirmative)",body:"Draft 3 points (≤30 words each)."}
+      ], syn:[{keywords:["steelman","brevity","evidence"]}]};
+    },
+    "LogicGate it": seed=>{
+      const question = seed||"Should we ship a live demo?";
+      const options = ["A: Live demo","B: Recorded demo"];
+      const schema = "If → Then → Cost → Value → Risk → Emotion → Confidence";
+      const trace = {q:question, options, ratings:[]};
+      adapt({clarity:0.78,activation:0.6});
+      return {
+        blocks:[
+          {title:"LogicGate • Frame",body:`<b>Question:</b> ${escapeHTML(question)}<br><b>Model:</b> ${schema}<br><b>Options:</b> ${options.join(" vs. ")}`},
+          {title:"Instructions",body:"For each option: note If/Then, rate Cost & Value (1–5), Risk (prob×impact 0–1), Emotion (need), then pick Confidence (0–1)."}
+        ],
+        syn:[{keywords:["tradeoffs","confidence","consistency"]}],
+        after: ()=> state.DECISION_TRACES.push(trace)
+      };
+    },
+    /* Export CSV */
+    "Export LogicGate CSV": () => {
+      const data = state.DECISION_TRACES.map(trace => ({
+        question: trace.q,
+        options: trace.options.join(" vs. "),
+        ratings: JSON.stringify(trace.ratings),
+        timestamp: new Date(trace.timestamp || Date.now()).toLocaleString()
+      }));
+      const csv = [
+        ["Question", "Options", "Ratings", "Timestamp"],
+        ...data.map(row => [row.question, row.options, row.ratings, row.timestamp])
+      ].map(row => row.join(",")).join("\n");
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "LogicGate_Decision_Records.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    },
+
+    /* REFLECTION */
+    "Aaron it": seed=>{
+      const prompt = seed||"Quick self-scan under time pressure.";
+      adapt({clarity:0.64,compassion:0.72});
+      return {blocks:[
+        {title:"Aaron • Mirror",body:`<b>Scan:</b> ${escapeHTML(prompt)}<br><b>Strengths:</b> Pattern leaps, relational framing, novelty resilience.`},
+        {title:"Vectors",body:`Reason ${scoreBar(0.74)} • Intuition ${scoreBar(0.81)} • Flex ${scoreBar(0.77)} (non-normed)`},
+        {title:"Stretch",body:"Codify intuitions → tiny proofs; protect recovery windows."}
+      ], syn:[{keywords:["pattern","resilience","proof"]}]};
+    },
+
+    /* SYSTEMS */
+    "Support it": seed=>{
+      const msg = (seed||"").toLowerCase();
+      let route="general";
+      if(/refund|charge|billing/.test(msg)) route="billing";
+      else if(/bug|error|crash|broken/.test(msg)) route="bug";
+      else if(/feature|idea|suggest/.test(msg)) route="feature";
+      else if(/angry|complain|upset|mad/.test(msg)) route="human";
+      const reply = {
+        billing:"I can share the refund policy & receipt lookup. If it’s a charge error, I’ll flag it for human review.",
+        bug:"Thanks for the report! I logged your bug with steps to reproduce. If you add a screenshot, we’ll triage it faster.",
+        feature:"Logged as a feature request. We prioritize items with high student impact.",
+        human:"I flagged this for a human response. Thanks for your patience.",
+        general:"Hi! I can help with FAQs, setup links, and logging issues for review."
+      }[route];
+      adapt({clarity:0.58,compassion:0.7});
+      // Log ticket
+      state.LOG.push({t:Date.now(),fam:"Support",mod:"Support it",msg:seed,route});
+      return {blocks:[
+        {title:"Support it • Front Desk",body:`<b>Route:</b> ${route}<br>${reply}`},
+        {title:"Ticket",body:"Your message was logged locally. We’ll reply if it needs a human."}
+      ], syn:[{keywords:["support","routing",route]}]};
+    }
+  };
+
+  function runSelected(){
+    const fam = el("family").value;
+    const mod = el("module").value;
+    state.TONE = el("tone").value;
+    state.INTENT = el("intent").value;
+    const seed = el("seed").value.trim();
+    ui.clear();
+    const fn = Modules[mod];
+    if(!fn){ ui.print([{title:"Router",variant:"danger",body:"Module not found."}]); return; }
+    const res = fn(seed);
+    ui.print(res.blocks||[]);
+    if(typeof res.after==="function") res.after();
+    logRun({fam,mod,seed,syn:res.syn||[]});
+    bumpUsage(fam);
+    state.SESSIONS++;
+    ui.stats(); save();
+  }
+
+  function handoffSynth(){ ui.print([{title:"Handoff",body:"Routing most recent outputs to SYNTH_LOOP…"}]); synth(); }
+
+  function bumpUsage(fam){ state.USAGE[fam]=(state.USAGE[fam]||0)+1; }
+
+  function logRun(entry){
+    state.LOG.push({t:Date.now(),tone:state.TONE,intent:state.INTENT,coh:state.COHERENCE_INDEX,flow:state.FLOW_VECTOR,...entry});
+    if(state.LOG.length>500) state.LOG=state.LOG.slice(-500);
+  }
+
+  function balanceTip(){
+    const u=state.USAGE; const minFam=Object.keys(u).sort((a,b)=>u[a]-u[b])[0];
+    const tips={
+      Reason:"Run Socratic on a live belief, then LogicGate to commit.",
+      Reflection:"Aaron→Ego→Shadow micro-loop.",
+      Connection:"Queue a connection bid in Rehab it tonight.",
+      Creation:"Do a 20/5 Flow sprint + Create mini-artifact.",
+      Systems:"Navigator scan + SYNTH_LOOP.",
+      Support:"Open Support it with a ‘bug’ or ‘billing’ seed to test routing."
+    };
+    return `Underused: <b>${minFam}</b>. ${tips[minFam]||"Explore freely."}`;
+  }
+
+  /* ======
+     UI BOOT
+     ====== */
+  function exportJSON(){
+    const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    const url = URL.createObjectURL(blob); const a=document.createElement("a");
+    a.href=url; a.download=`itplus_whitestack_${new Date().toISOString().slice(0,19)}.json`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  }
+  function importJSON(file){
+    const r=new FileReader(); r.onload=e=>{ try{ Object.assign(state, JSON.parse(e.target.result)); save(); ui.stats();
+      ui.print([{title:"Import",variant:"success",body:"State imported."}]); }catch{ ui.print([{title:"Import",variant:"danger",body:"Invalid JSON."}]); } };
+    r.readAsText(file);
+  }
+  function loadDemo(){
+    state.USAGE={Reason:3,Reflection:7,Connection:3,Creation:4,Systems:5,Support:2};
+    state.COHERENCE_INDEX=0.76; state.FLOW_VECTOR=0.58; state.ENTROPY_INDEX=0.24; state.SESSIONS=23;
+    state.RUBRICS={clarity:0.78,evidence:0.66,empathy:0.71,brevity:0.62,follow_through:0.69};
+    ui.stats(); ui.print([{title:"Demo Loaded",variant:"success",body:"Pre-filled metrics applied."}]); save();
+  }
+  function hardReset(){ localStorage.removeItem("ITP_WSTACK"); location.reload(); }
+
+  function themeToggle(){
+    state.THEME = state.THEME==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme", state.THEME==="dark"?"dark":null);
+    el("themeBadge").textContent = state.THEME==="dark"?"Dark":"Light";
+    save();
+  }
+
+  // Teacher+ weekly plan
+  function applyTeacherPlan(){
+    const g = el("grade").value;
+    if(!g){ state.TEACHER_MODE=false; state.GRADE_LEVEL=""; state.WEEKLY_PLAN={}; ui.print([{title:"Teacher+",body:"Off"}]); save(); return; }
+    state.TEACHER_MODE=true; state.GRADE_LEVEL=g;
+    state.WEEKLY_PLAN = {mon:["Relate it","Socratic it"], wed:["Create it"], fri:["LogicGate it"], flex:["Flow it","Therapy it"]};
+    ui.print([{title:"Teacher+ Plan",variant:"success",body:`Grade ${g}: Mon Relate+Socratic • Wed Create • Fri LogicGate • Flex Flow/Therapy.`}]);
+    save();
+  }
+
+  function updateModuleList(){
+    const famSel=el("family"), modSel=el("module");
+    modSel.innerHTML=(families[famSel.value]||[]).map(n=>`<option>${n}</option>`).join("");
+    el("modTitle").textContent = modSel.value||"Console";
+  }
+
+  function keys(){ document.addEventListener("keydown",(e)=>{ if((e.metaKey||e.ctrlKey)&&e.key==="Enter") runSelected(); }); }
+
+  return {
+    start(){
+      load();
+      // wire
+      el("themeBtn").onclick=themeToggle;
+      el("exportBtn").onclick=exportJSON;
+      el("importFile").onchange=e=> e.target.files[0] && importJSON(e.target.files[0]);
+      el("demoBtn").onclick=loadDemo;
+      el("resetBtn").onclick=hardReset;
+      el("runBtn").onclick=runSelected;
+      el("handoffBtn").onclick=handoffSynth;
+      el("setAdultPin").onclick=()=>{ const v=el("adultPin").value.trim(); if(v.length<4){ ui.print([{title:"Adult it",variant:"danger",body:"PIN must be ≥4 digits."}]); return; } state.ADULT_PIN=v; state.ADULT_PIN_CONFIRMED=true; save(); ui.print([{title:"Adult it",variant:"success",body:"PIN set. Adult it unlocked on this device."}]); };
+      el("teacherPlanBtn").onclick=applyTeacherPlan;
+      el("family").onchange=updateModuleList; el("module").onchange=()=> el("modTitle").textContent=el("module").value;
+      ui.mountSelectors(); ui.stats(); keys();
+      ui.print([{title:"Welcome",body:"Pick a family & module, add a seed if you like, then press <b>Run Module</b>. Use <b>Support it</b> to test front-desk routing. Toggle <b>Teacher+</b> presets from the left."}]);
+    }
+  };
+})();
+
+App.start();
+</script>
+</body>
+</html>
